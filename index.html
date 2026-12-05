@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>AnimaJogos | Produtos</title>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">AnimaJogos</div>
+
+        <button class="menu" onclick="abrirMenu()"
+        aria-label="Abrir menu">☰</button>
+
+        <nav id="navegacao">
+            <a href="#inicio">Início</a>
+            <a href="#produtos">Produtos</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- SEÇÃO PRINCIPAL -->
+        <section class="hero" id="inicio">
+            <h1>Produtos de Animes e Jogos</h1>
+
+            <p>
+                Produtos comercializados e compartilhados entre mercados virtuais, envolvendo
+                miniaturas de Personagens, objetos, entre outras coisas, de animações japoneas e jogos de videogame.
+            </p>
+
+            <a href="#produtos" class="botao">
+                Conheça nossos produtos
+            </a>
+        </section>
+
+        <!-- SEÇÃO DE PRODUTOS -->
+        <section class="produtos" id="produtos">
+
+            <h2>Nossos Produtos</h2>
+
+            <div class="grade">
+
+                <article>
+                    <figure>
+                        <img src="images (1).jpg"
+                        alt="James Sunderland">
+                    </figure>
+
+                    <h3>Miniatura de James Sunderland do Silent Hill 2</h3>
+                    <p>
+                        Um dos protagonistas mais populares dos jogos de survival horror.
+                    </p>
+
+                    <button class="botao"
+                    onclick="adicionarCarrinho('James Sunderland')">
+                        Adicionar ao carrinho
+                    </button>
+                </article>
+
+                <article>
+                    <figure>
+                        <img src="images.jpg"
+                        alt="Magellan">
+                    </figure>
+
+                    <h3>Magellan, Principal Antagonista do Arco de Impel Down.</h3>
+                    <p>
+                        Protagonista marcante, popular em ser um dos unicos que o Luffy não derrotou
+                        no mesmo arco.
+                    </p>
+
+                    <button class="botao"
+                    onclick="adicionarCarrinho('Magellan')">
+                        Adicionar ao carrinho
+                    </button>
+                </article>
+
+                <article>
+                    <figure>
+                        <img src="images (2).jpg"
+                        alt="Mascara do Jacket">
+                    </figure>
+
+                    <h3>Mascara do Jacket, de Hotline miami</h3>
+                    <p>
+                        Mascara do Principal Protagonista do Hotline Miami, essa mascara é
+                        um icone dos jogos indie.
+                    </p>
+
+                    <button class="botao"
+                    onclick="adicionarCarrinho('Mascara do Jacket')">
+                        Adicionar ao carrinho
+                    </button>
+                </article>
+
+            </div>
+
+            <p id="carrinho" style="margin-top: 30px;">
+                Carrinho: 0 produtos
+            </p>
+
+        </section>
+
+        <!-- SEÇÃO DE CONTATO -->
+        <section class="contato" id="contato">
+
+            <h2>Entre em contato</h2>
+
+            <form onsubmit="enviarFormulario(event)">
+
+                <input type="text"
+                placeholder="Seu nome" required>
+
+                <input type="email"
+                placeholder="Seu e-mail" required>
+
+                <textarea
+                placeholder="Escreva sua mensagem..."
+                required></textarea>
+
+                <button type="submit" class="botao">
+                    Enviar mensagem
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>© 2026 AnimaJogos - Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // MENU
+        function abrirMenu() {
+            document.getElementById("navegacao")
+            .classList.toggle("ativo");
+        }
+
+        // CARRINHO INTERATIVO
+        let quantidade = 0;
+
+        function adicionarCarrinho(produto) {
+            quantidade++;
+
+            document.getElementById("carrinho")
+            .textContent = "Carrinho: " + quantidade +
+            " produtos. Último: " + produto;
+        }
+
+        // FORMULÁRIO
+        function enviarFormulario(event) {
+            event.preventDefault();
+
+            alert("Mensagem enviada com sucesso!");
+
+            event.target.reset();
+        }
+    </script>
+
+</body>
+</html>
